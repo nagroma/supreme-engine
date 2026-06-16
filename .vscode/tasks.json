@@ -1,0 +1,11 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Open Extracted Text for Claude",
+            "type": "shell",
+            "command": "code ${workspaceFolder}/document_intake/in_process",
+            "problemMatcher": []
+        }
+    ]
+}

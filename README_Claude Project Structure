@@ -1,0 +1,51 @@
+# Claude Project Structure & Usage Guide
+
+Claude Projects do not support folders.  
+All documents exist in a single flat namespace.  
+To maintain structure, each filename encodes the information that would normally be represented by folders.
+
+This naming convention *is* the folder structure.
+
+---
+
+## How Files Are Organized
+
+Each filename contains:
+
+- **DocType** — what kind of document it is  
+- **Date** — when it was created  
+- **Source** — who authored it or which association it belongs to  
+- **OriginalFileName** — the original filename without extension  
+
+This allows Claude to group, filter, and reason about documents as if they were organized in a hierarchy.
+
+---
+
+## Naming Pattern
+
+<DocType>_<YYYYMMDD>_<Source>_<OriginalFileName>.txt
+
+---
+
+## Examples
+
+Atty_20260220_Lancey_20260220 Letter from Lancey.txt  
+Email_20240214_BobIrons_20240214 Bob Email Demand.txt  
+Gov_20180501_CH_20180501 Clubhouse Bylaws Recorded.txt  
+Minutes_20250112_HP_20250112 HPPOA Annual Meeting.txt  
+Bank_20240322_LW_20240322 UnitedCommunity RequestForSigners.txt  
+
+---
+
+## How Claude Uses This Structure
+
+Claude can:
+
+- filter by **DocType**  
+- filter by **Source**  
+- build **timelines**  
+- cluster documents by **topic**  
+- compare categories  
+- trace documents back to their original filenames  
+
+This structure ensures consistent ingestion and reliable reasoning across the entire document set.

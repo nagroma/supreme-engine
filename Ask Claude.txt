@@ -1,0 +1,77 @@
+# Instructions for Claude Code
+# Document Intake Metadata Extraction + Naming Convention
+
+Your task is to read the file inside the `in_process` folder and extract structured metadata using the schema below. Then generate the correct output filename using the naming convention rules.
+Write only the output JSON to the document_intake\metadata\metadata_template.json
+
+## 1. Metadata Schema to Produce
+Return metadata in this exact JSON structure:
+
+{
+  "doc_type": "",
+  "date": "",
+  "source": "",
+  "original_filename": "",
+  "final_filename": ""
+}
+
+Where:
+
+- doc_type = one of the controlled vocabulary values below
+- date = YYYYMMDD or UnknownDate extracted from the document or filename
+- source = determined by the rules below
+- original_filename = the original filename without extension
+- final_filename = the fully formatted output filename
+
+## 2. DocType Controlled Vocabulary
+Use one of these exact values:
+
+Atty  
+Email  
+Minutes  
+GovDoc
+Memo  
+
+Choose the best match based on the document’s content.
+
+## 3. Source Selection Rules
+Determine the `<Source>` segment using the following rules:
+
+### A. If the document has an individual author → use their last name
+Examples:
+Lancey  
+Irons  
+Morgan  
+Vaughn  
+
+### B. If the document belongs to an association → use the association abbreviation
+Use these exact abbreviations:
+
+CH — The Clubhouse; The Clubhouse at Highland Park  
+HP — Highland Park POA; HPPOA  
+G — The Grove at Highland Park  
+F — The Farm at Highland Park  
+LW — Lakewood / Lakewood Capital  
+
+### C. If the source is not in the table and not an individual → use the entity name as-is
+
+## 4. Original Filename Rule
+The final segment `<OriginalFileName>` must be the original filename without extension, exactly as it appears on disk.
+
+Example:
+Input file:  
+20200225 Letter from Bob's attorney.jpeg
+
+original_filename = "20200225 Letter from Bob's attorney"
+
+## 5. Final Output Filename Format
+Construct the final filename using this exact pattern:
+
+<DocType>_<YYYYMMDD>_<Source>_<OriginalFileName>.txt
+
+Example:
+Atty_20260220_Lancey_20260220 Letter from Bob's attorney.txt
+
+## 6. Output Requirements
+Return ONLY valid JSON matching the schema above.  
+Do not include explanations, commentary, or additional text.

@@ -1,0 +1,9 @@
+PyPDF2
+python-docx
+openpyxl
+pytesseract
+Pillow
+requests
+python-dotenv
+ocrmypdf
+piexif
